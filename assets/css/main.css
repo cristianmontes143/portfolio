@@ -1,0 +1,372 @@
+/* ==========================================================================
+   Cristian D. Montes — Portfolio Custom Stylesheet
+   Complements Tailwind CSS with refined tokens, animations, and transitions.
+   ========================================================================== */
+
+:root {
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --navy-950: #060c18;
+    --navy-900: #0b1221;
+    --navy-800: #111c33;
+    --accent-500: #3b82f6;
+    --accent-600: #2563eb;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    scroll-padding-top: 5.5rem;
+}
+
+h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+}
+
+.font-mono-code {
+    font-family: var(--font-mono);
+}
+
+/* Smooth theme color transitions */
+body,
+header,
+section,
+footer,
+.theme-surface {
+    transition: background-color 0.28s ease, border-color 0.28s ease, color 0.28s ease;
+}
+
+/* Subtle architectural grid background */
+.bg-grid-pattern {
+    background-size: 38px 38px;
+    background-image:
+        linear-gradient(to right, rgba(37, 99, 235, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(37, 99, 235, 0.055) 1px, transparent 1px);
+}
+
+.dark .bg-grid-pattern {
+    background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.065) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.065) 1px, transparent 1px);
+}
+
+/* Subtle ambient hero glow */
+.hero-ambient-glow {
+    background:
+        radial-gradient(650px circle at 18% 15%, rgba(37, 99, 235, 0.13), transparent 60%),
+        radial-gradient(520px circle at 84% 25%, rgba(14, 165, 233, 0.1), transparent 58%);
+}
+
+.dark .hero-ambient-glow {
+    background:
+        radial-gradient(680px circle at 18% 15%, rgba(37, 99, 235, 0.22), transparent 60%),
+        radial-gradient(540px circle at 84% 25%, rgba(14, 165, 233, 0.14), transparent 58%);
+}
+
+/* Preloader */
+#page-preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f8fafc;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.dark #page-preloader {
+    background-color: #060c18;
+}
+
+#page-preloader.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.preloader-ring {
+    width: 44px;
+    height: 44px;
+    border-radius: 9999px;
+    border: 2.5px solid rgba(59, 130, 246, 0.18);
+    border-top-color: #2563eb;
+    animation: spinRing 0.8s linear infinite;
+}
+
+@keyframes spinRing {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Sticky navbar glass effect on scroll */
+.navbar-scrolled {
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 10px 30px -15px rgba(11, 18, 33, 0.14);
+}
+
+.dark .navbar-scrolled {
+    box-shadow: 0 12px 32px -14px rgba(0, 0, 0, 0.55);
+}
+
+/* Active navigation link indicator */
+.nav-link {
+    position: relative;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.18rem;
+    height: 2px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #2563eb, #38bdf8);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link.is-active {
+    color: #2563eb;
+}
+
+.dark .nav-link.is-active {
+    color: #60a5fa;
+}
+
+.nav-link.is-active::after {
+    transform: scaleX(1);
+}
+
+/* Scroll reveal animations */
+[data-reveal] {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Skill progress fill animation */
+.skill-bar-fill {
+    width: 0%;
+    transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Premium card hover lift */
+.portfolio-card {
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.28s ease,
+                border-color 0.28s ease;
+}
+
+.portfolio-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -22px rgba(15, 23, 42, 0.22);
+}
+
+.dark .portfolio-card:hover {
+    box-shadow: 0 22px 44px -20px rgba(0, 0, 0, 0.65);
+}
+
+/* Project preview zoom on card hover */
+.project-thumb-img {
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portfolio-card:hover .project-thumb-img {
+    transform: scale(1.045);
+}
+
+/* Filter tab active styles */
+.filter-btn.is-active {
+    background-color: #2563eb;
+    color: #ffffff;
+    border-color: #2563eb;
+    box-shadow: 0 8px 20px -8px rgba(37, 99, 235, 0.65);
+}
+
+/* Modal animation */
+.modal-backdrop {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.modal-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-panel {
+    transform: translateY(16px) scale(0.98);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal-backdrop.is-open .modal-panel {
+    transform: translateY(0) scale(1);
+}
+
+/* Subtle pulsing availability indicator */
+@keyframes pulseDot {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+    }
+    70% {
+        box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
+    }
+}
+
+.status-dot {
+    animation: pulseDot 2.2s infinite;
+}
+
+/* Typewriter blinking cursor */
+@keyframes blinkCaret {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+}
+
+.typewriter-caret {
+    display: inline-block;
+    width: 2px;
+    height: 1.1em;
+    margin-left: 2px;
+    vertical-align: -0.15em;
+    background-color: #2563eb;
+    animation: blinkCaret 0.9s steps(1) infinite;
+}
+
+.dark .typewriter-caret {
+    background-color: #60a5fa;
+}
+
+/* Pointer-tracking spotlight highlight on interactive cards */
+.spotlight-card {
+    position: relative;
+}
+
+.spotlight-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background: radial-gradient(
+        380px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(37, 99, 235, 0.1),
+        transparent 65%
+    );
+}
+
+.dark .spotlight-card::before {
+    background: radial-gradient(
+        400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(59, 130, 246, 0.16),
+        transparent 65%
+    );
+}
+
+.spotlight-card:hover::before {
+    opacity: 1;
+}
+
+/* Subtle 3D tilt container */
+[data-tilt-card] {
+    transform-style: preserve-3d;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+
+/* Toast notification slide animation */
+@keyframes toastIn {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.toast-item {
+    animation: toastIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Active command palette item */
+.palette-item.is-selected {
+    background-color: rgba(37, 99, 235, 0.1);
+    color: #2563eb;
+}
+
+.dark .palette-item.is-selected {
+    background-color: rgba(59, 130, 246, 0.18);
+    color: #93c5fd;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 9px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+.dark ::-webkit-scrollbar-track {
+    background: #060c18;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+    background: #1e293b;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+    background: #334155;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+    .skill-bar-fill,
+    .portfolio-card,
+    .project-thumb-img,
+    .status-dot,
+    .preloader-ring,
+    .typewriter-caret,
+    [data-tilt-card],
+    .toast-item {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+    }
+}

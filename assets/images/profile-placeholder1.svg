@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="600" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1221"/>
+      <stop offset="55%" stop-color="#132240"/>
+      <stop offset="100%" stop-color="#1D3566"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#93C5FD" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="600" height="720" rx="28" fill="url(#bgGrad)"/>
+  <rect width="600" height="720" rx="28" fill="url(#grid)"/>
+  <rect width="600" height="720" rx="28" fill="url(#glow)"/>
+
+  <!-- Decorative corner brackets -->
+  <path d="M44 82 V44 H82" stroke="#60A5FA" stroke-opacity="0.45" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M518 44 H556 V82" stroke="#60A5FA" stroke-opacity="0.45" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M44 638 V676 H82" stroke="#60A5FA" stroke-opacity="0.45" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M518 676 H556 V638" stroke="#60A5FA" stroke-opacity="0.45" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Subtle avatar silhouette ring -->
+  <circle cx="300" cy="272" r="118" fill="#0F172A" fill-opacity="0.65" stroke="#3B82F6" stroke-opacity="0.45" stroke-width="2"/>
+  <circle cx="300" cy="272" r="102" fill="none" stroke="#93C5FD" stroke-opacity="0.2" stroke-width="1.5" stroke-dasharray="6 8"/>
+
+  <!-- Minimalist portrait silhouette -->
+  <circle cx="300" cy="238" r="36" fill="#60A5FA" fill-opacity="0.22" stroke="#93C5FD" stroke-opacity="0.55" stroke-width="2"/>
+  <path d="M234 342 C238 298 266 282 300 282 C334 282 362 298 366 342" fill="#60A5FA" fill-opacity="0.16" stroke="#93C5FD" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Monogram badge -->
+  <rect x="234" y="420" width="132" height="44" rx="22" fill="#2563EB" fill-opacity="0.22" stroke="#60A5FA" stroke-opacity="0.5" stroke-width="1.5"/>
+  <text x="300" y="449" text-anchor="middle" fill="#EFF6FF" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" letter-spacing="4">CDM</text>
+
+  <!-- Name & placeholder note -->
+  <text x="300" y="512" text-anchor="middle" fill="#FFFFFF" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="24" font-weight="600">Cristian D. Montes</text>
+  <text x="300" y="544" text-anchor="middle" fill="#93C5FD" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="500" letter-spacing="0.5">Profile Photo Placeholder</text>
+  <text x="300" y="576" text-anchor="middle" fill="#94A3B8" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12.5">Replace with assets/images/profile.jpg in config/site.php</text>
+</svg>
