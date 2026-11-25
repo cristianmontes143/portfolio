@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: cristian-montes-portfolio
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health.php
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: "10000"
+      # Optional: set DATABASE_URL (from Render Postgres) or DB_* vars to store contact messages in a DB
+      # - key: DATABASE_URL
+      #   sync: false

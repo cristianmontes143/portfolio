@@ -41,6 +41,23 @@ portfolio/
 4. **Update Experience & Certifications**: Replace bracketed placeholders (`[Organization Name]`, `[Start Year]`, certification slots) in `data/experience.php` and `data/education.php`.
 5. **Connect MySQL or PostgreSQL (Optional)**:
    - Import `database/schema.sql` into your database.
-   - Set `'enabled' => true` and configure your credentials in `config/database.php`.
+   - Set `'enabled' => true` in `config/database.php` (or set `DATABASE_URL` / `DB_*` environment variables on Render).
    - Even without a database, all contact form submissions are securely saved to `storage/messages/submissions.jsonl`.
+
+## Deploying on Render (Docker)
+
+This repository includes a production-ready `Dockerfile`, `docker/entrypoint.sh`, `.dockerignore`, `health.php`, and `render.yaml` Blueprint.
+
+### Option A: Render Dashboard (Manual Web Service)
+1. Push this project to a GitHub repository (e.g., under `github.com/cristianmontes143`).
+2. Go to [Render Dashboard](https://dashboard.render.com/) and click **New + -> Web Service**.
+3. Connect your GitHub repository.
+4. Render will automatically detect **Language / Runtime: Docker** using `./Dockerfile`.
+5. Set **Health Check Path** to `/health.php` (optional, recommended) and click **Create Web Service**.
+
+### Option B: Render Blueprint (`render.yaml`)
+1. Push the repository to GitHub.
+2. In Render Dashboard, click **New + -> Blueprint**, select your repository, and click **Apply**.
+
+> **Tip for Contact Form Persistence on Render Free Plan:** Free containers have an ephemeral filesystem (local files in `storage/messages/` reset on redeploy/restart). To keep contact messages permanently, create a free PostgreSQL database on Render, run the PostgreSQL snippet from `database/schema.sql`, and add its Internal Database URL as the `DATABASE_URL` environment variable on your Web Service.
 # portfolio
