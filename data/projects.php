@@ -54,7 +54,7 @@ return [
                 'Clean, low-friction interface optimized for front-desk terminals',
             ],
             'technologies' => ['PHP', 'JavaScript', 'HTML5 / CSS3', 'Bootstrap', 'MySQL'],
-            'demo_url' => '',
+            'demo_url' => 'https://qrcode-attendance-sytem.onrender.com/',
             'source_url' => 'https://github.com/cristianmontes143',
             'source_is_placeholder' => true,
         ],
